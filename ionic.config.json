@@ -1,0 +1,9 @@
+{
+  "name": "STRuta",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "ionic-angular",
+  "id": "cc17b92a",
+  "app_id": ""
+}

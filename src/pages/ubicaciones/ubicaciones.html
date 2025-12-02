@@ -1,0 +1,38 @@
+<ion-header>
+    <ion-navbar>
+        <ion-title>
+            ST-ALMACEN
+        </ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <ion-card>
+        <ion-card-header>
+            <ion-grid>
+                <ion-row>
+                    <ion-col col-10>
+                        <ion-item>
+                            <ion-label color="primary" stacked>Buscar</ion-label>
+                            <ion-input type="search" placeholder="Ubicacion" (input)="eventHandler($event)" [(ngModel)]="search"></ion-input>
+                        </ion-item>
+                    </ion-col>
+                    <ion-col col-2>
+                        <button ion-button icon-only color="light" style="margin-top:20px" (tap)="getUbicaciones()">
+                            <ion-icon name="search"></ion-icon>
+                        </button>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
+        </ion-card-header>
+
+        <ion-list inset *ngIf="ready">
+            <button ion-item *ngFor="let ubicacion of resultadoUbicaciones" (click)="setUbicacion(ubicacion)">
+              <h3>{{ubicacion.descripcion}}</h3>
+              <p>{{ubicacion.Nota}}</p>
+            </button>
+        </ion-list>
+    </ion-card>
+
+</ion-content>

@@ -1,0 +1,19 @@
+page-init {
+    .login {
+        vertical-align: middle;
+    }
+    .logo {
+        margin-bottom: 40px;
+        text-align: center;
+        ion-img {
+            width: 350px;
+            height: 200px;
+        }
+    }
+    .text-input {
+        color: #fff
+    }
+    .bgBlack {
+        background-color: black;
+    }
+}

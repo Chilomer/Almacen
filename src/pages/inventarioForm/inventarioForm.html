@@ -1,0 +1,106 @@
+<ion-header>
+    <ion-navbar>
+        <ion-title>
+            ST-ALMACEN
+        </ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <ion-card>
+        <ion-card-header>
+            <ion-grid>
+                <ion-row>
+                    <ion-col>
+                        <ion-grid>
+                            <ion-row>
+                                <ion-col *ngIf='ready'>
+                                    <h1>Folio: {{documento.FOLIO}}</h1>
+                                    <h1>Sucursal: {{documento.clave_sucursal}}</h1>
+                                    <h1>Almacen: {{documento.clave_sucursal}}</h1>
+                                    <h1 *ngIf="ubicacion">Ubicacion:{{ubicacion.descripcion}}</h1>
+                                </ion-col>
+                            </ion-row>
+                        </ion-grid>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
+        </ion-card-header>
+
+
+        <ion-item>
+            <!-- <ion-label>Abrir Scanner automaticamente</ion-label>
+            <ion-checkbox color="dark" [(ngModel)]="scanAutomatico"></ion-checkbox> -->
+        </ion-item>
+        <ion-grid>
+            <ion-row>
+                <ion-col col-10>
+                    <ion-item *ngIf="!see">
+                        <ion-input placeholder="Articulo" (keypress)="eventHandler($event.keyCode)" #searchInput [(ngModel)]="articulo"></ion-input>
+                    </ion-item>
+                    <ion-item *ngIf="see">
+                        <ion-input placeholder="Articulo_" (keypress)="eventHandler($event.keyCode)" #searchInput2 [(ngModel)]="articulo"></ion-input>
+                    </ion-item>
+                </ion-col>
+                <ion-col col-2>
+                    <button ion-button clear (click)="scan()"><ion-icon slot="qr-scanner" name="qr-scanner" style="font-size:2.0em"></ion-icon></button>
+                </ion-col>
+                <ion-col col-2>
+                    <ion-list>
+                        <button ion-button clear (click)="changeSee()"><ion-icon slot="build" name="build"></ion-icon></button>
+                    </ion-list>
+                </ion-col>
+                <ion-col col-10>
+                    <ion-list text-end>
+                        <!-- <button ion-button clear (click)="guardarInventario()">Guardar Inventario</button> -->
+                    </ion-list>
+                </ion-col>
+            </ion-row>
+        </ion-grid>
+
+        <ion-list *ngIf="ready">
+            <ion-grid>
+                <ion-row>
+                    <ion-col col-6 text-wrap>
+                        Articulo
+                    </ion-col>
+                    <ion-col col-4>
+                        Ubicacion
+                    </ion-col>
+                    <ion-col col-2 text-center>
+                        Cantidad
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+            <ion-item-sliding *ngFor="let detalle of inventarios; let i = index">
+                <ion-item>
+                    <ion-grid>
+                        <ion-row>
+                            <ion-col col-6 text-wrap>
+                                {{detalle.articulo}}
+                            </ion-col>
+                            <ion-col col-4>
+                                {{detalle.ubicacion}}
+                            </ion-col>
+                            <ion-col col-2 text-center>
+                                {{detalle.cantidad}}
+                            </ion-col>
+                        </ion-row>
+                    </ion-grid>
+                </ion-item>
+                <ion-item-options side="right">
+                    <button ion-button color="secondary" (click)="delete(i)">
+                        <ion-icon name="trash"></ion-icon>
+                        Borrar
+                    </button>
+                </ion-item-options>
+            </ion-item-sliding>
+        </ion-list>
+
+        <button ion-button class="button-full" clear (click)="guardarInventario()">Guardar Inventario</button>
+
+
+    </ion-card>
+
+</ion-content>

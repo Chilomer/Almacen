@@ -1,0 +1,21 @@
+page-menu {
+    ion-grid {
+        // width: 70%;
+    }
+    div {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .btnMenu {
+        padding: 15%!important;
+        text-align: center;
+        background-color: #fff;
+        img {}
+    }
+    ion-card {
+        ion-card-header {
+            min-height: 70px;
+            max-height: 70px;
+        }
+    }
+}

@@ -1,0 +1,75 @@
+<ion-header>
+    <ion-navbar>
+        <ion-title>
+            ST-ALMACEN
+        </ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <ion-card *ngIf="ready">
+        <ion-card-header>
+            <ion-grid>
+                <ion-row>
+                    <ion-col>
+                        <ion-grid>
+                            <ion-row>
+                                <ion-col *ngIf='ready'>
+                                    <h1>Folio: {{documento.FOLIO}}</h1>
+                                    <h1>Sucursal: {{documento.clave_sucursal}}</h1>
+                                    <h1>Almacen: {{documento.clave_sucursal}}</h1>
+                                </ion-col>
+                            </ion-row>
+                            <ion-row style="white-space: normal;">
+                                Selecciona una ubicacion y continua con el inventario
+                                <button ion-button (click)="openUbicaciones()"> Seleccionar Ubicacion</button>
+                            </ion-row>
+                        </ion-grid>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
+        </ion-card-header>
+
+        <span *ngFor="let ub of ubicacionesAgrupado">
+        <ion-list >
+            <ion-grid>
+                <ion-row>
+                    <ion-col col-12 text-wrap>
+                        <h1>{{ub.ubicacion}}</h1>
+                    </ion-col>
+
+                </ion-row>
+            </ion-grid>
+            <ion-grid>
+                <ion-row>
+                    <ion-col col-8 text-wrap>
+                        Articulo
+                    </ion-col>
+                    <ion-col col-4 text-center>
+                        Cantidad
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+            <ion-item-sliding *ngFor="let detalle of ub.inventario; let i = index">
+                <ion-item>
+                    <ion-grid>
+                        <ion-row>
+                            <ion-col col-6 text-wrap>
+                                {{detalle.clave_articulo}}
+                            </ion-col>
+                            <ion-col col-6 text-center>
+                                {{detalle.Entrada }}
+                            </ion-col>
+                        </ion-row>
+                    </ion-grid>
+                </ion-item>
+
+            </ion-item-sliding>
+        </ion-list>
+    </span>
+
+
+    </ion-card>
+
+</ion-content>

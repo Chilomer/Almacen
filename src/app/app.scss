@@ -1,0 +1,74 @@
+// http://ionicframework.com/docs/theming/
+// App Global Sass
+// --------------------------------------------------
+// Put style rules here that you want to apply globally. These
+// styles are for the entire app and not just one component.
+// Additionally, this file can be also used as an entry point
+// to import other Sass files to be included in the output CSS.
+//
+// Shared Sass variables, which can be used to adjust Ionic's
+// default Sass variables, belong in "theme/variables.scss".
+//
+// To declare rules for a specific mode, create a child rule
+// for the .md, .ios, or .wp mode classes. The mode class is
+// automatically applied to the <body> element in the app.
+ion-item {
+    background-color: transparent!important;
+}
+
+.margin-top {
+    margin-top: 20px!important;
+}
+
+ion-img {
+    background: transparent;
+}
+
+.backimage {
+    position: absolute;
+    z-index: -9999;
+    width: 100%;
+    height: 100%;
+    img {
+        width: 100%;
+        height: 100%;
+        // opacity: 0.2; 
+        // filter: alpha(opacity=20);
+    }
+}
+
+.divback {
+    position: absolute;
+    z-index: -999;
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+    background-color: black;
+    filter: alpha(opacity=20);
+}
+
+ion-app.md [padding] .scroll-content {
+    padding: 0 !important;
+}
+
+.padding {
+    padding: 16px;
+}
+
+ion-toolbar,
+ion-navbar {
+    .toolbar-background {
+        background-color: map-get($colors, primary)!important;
+        color: #fff;
+    }
+    button {
+        color: #fff !important;
+        font-style: "bold"
+    }
+}
+
+ion-title {
+    div {
+        color: #fff!important;
+    }
+}

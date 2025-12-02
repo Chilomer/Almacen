@@ -1,0 +1,29 @@
+<ion-header>
+
+</ion-header>
+
+<ion-content padding class="bgBlack">
+    <ion-img src="../../assets/imgs/fondo2.jpg" class="backimage"></ion-img>
+    <div class="divback"></div>
+    <div class="padding">
+        <div class="logo">
+            <!-- <ion-img src="../../assets/imgs/logo.png"></ion-img> -->
+        </div>
+        <div class="login">
+            <ion-item>
+                <ion-label color="primary" stacked>Usuario</ion-label>
+                <ion-input type="text" placeholder="Usuario" [(ngModel)]="user" #usuarioInput></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label color="primary" stacked>Contraseña</ion-label>
+                <ion-input type="password" placeholder="Contraseña" [(ngModel)]="password"></ion-input>
+            </ion-item>
+            <div class="margin-top">
+                <button ion-button class="button-full" (click)="login()">Accesar</button>
+            </div>
+        </div>
+
+    </div>
+
+
+</ion-content>

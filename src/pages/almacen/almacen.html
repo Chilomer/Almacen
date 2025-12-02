@@ -1,0 +1,35 @@
+<ion-header>
+    <ion-navbar primary>
+        <!-- <ion-img src="../../assets/imgs/logo.png" class="backimage" ></ion-img> -->
+        <ion-title>
+        </ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+    <div class="padding">
+        <ion-list *ngIf="ready">
+            <ion-item>
+                <ion-label style="font-size:3rem">Tipo de Documento</ion-label>
+                <ion-select [(ngModel)]="almacen" style="font-size:3rem">
+                    <ion-option value="{{tipo.idinterno}}" *ngFor="let tipo of almacenes">{{tipo.descripcion}}</ion-option>
+                </ion-select>
+            </ion-item>
+        </ion-list>
+    </div>
+
+
+    <ion-list>
+        <button ion-button class="button-full" style="font-size:2.0rem; height:40px" (click)="goInventario()">Continuar</button>
+    </ion-list>
+    <!-- <ion-list inset *ngIf="documentosReady">
+        <ion-item>
+            <ion-label>Documentos</ion-label>
+            <ion-select [(ngModel)]="documentos" multiple="true" cancelText="Nah" okText="Okay!">
+                <ion-option value="{{documento.idinterno}}" *ngFor="let documento of documentos"> {{documento.FOLIO + ' - ' + documento.fecha}}</ion-option>
+            </ion-select>
+        </ion-item>
+    </ion-list> -->
+
+</ion-content>

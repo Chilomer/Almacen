@@ -1,0 +1,143 @@
+<ion-header>
+    <ion-navbar>
+        <ion-title>
+            ST-ST-ALMACEN
+        </ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <ion-card>
+        <ion-card-header>
+            <ion-grid>
+                <ion-row>
+                    <ion-col style="white-space: normal;">
+                        <h1>{{articulo.articulo.descripcion}}</h1>
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <ion-col>
+                        <h2>{{articulo.cantidad}}</h2>
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <ion-col>
+                        Retirados: {{asignados}}
+                    </ion-col>
+                    <ion-col>
+                        Por Retirar: {{porAsignar}}
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
+        </ion-card-header>
+        <!-- <ion-grid>
+            <ion-row>
+                <ion-col>
+                    <ion-grid>
+                        <ion-row>
+                            <ion-col>
+                                <ion-item>
+                                    <ion-label>Ubicaciones</ion-label>
+                                    <ion-select [(ngModel)]="ubicacion" *ngIf="ready" disabled="true">
+                                        <ion-option value="{{ub.idinterno}}" *ngFor="let ub of ubicaciones">{{ub.descripcion}}</ion-option>
+                                    </ion-select>
+                                </ion-item>
+                            </ion-col>
+                        </ion-row>
+                        <ion-row>
+                            <button ion-button (click)="openUbicaciones()"> Seleccionar Ubicacion</button>
+                        </ion-row>
+                    </ion-grid>
+                </ion-col>
+                <ion-col>
+                    <ion-grid>
+                        <ion-row>
+                            <ion-col>
+                                <ion-item>
+                                    <ion-input placeholder="Cantidad" type="number" [(ngModel)]="cantidad"></ion-input>
+                                </ion-item>
+                            </ion-col>
+                        </ion-row>
+                        <ion-row>
+                            <ion-col>
+                                <button ion-button (click)="agregar()"> Agregar</button>
+                            </ion-col>
+                        </ion-row>
+                    </ion-grid>
+                </ion-col>
+            </ion-row>
+        </ion-grid> -->
+
+        <!-- <ion-grid style="margin-bottom: 10px;">
+            <ion-row>
+                <ion-col>
+                    <h2>Ubicaciones a agregar</h2>
+                </ion-col>
+            </ion-row>
+            <ion-row *ngFor="let ubicacion of articulo.ubicacionesEx">
+                <ion-col>
+                    {{ubicacion.descripcion}}
+                </ion-col>
+                <ion-col>
+                    {{ubicacion.cantidad}}
+                </ion-col>
+            </ion-row>
+
+        </ion-grid> -->
+
+
+        <ion-grid>
+            <ion-row>
+                <ion-col>
+                    <h2>Ultimas ubicaciones</h2>
+                </ion-col>
+            </ion-row>
+            <ion-row *ngFor="let ubicacion of articulo.ubicaciones">
+                <ion-col col-6>
+                    {{ubicacion.descripcion}}
+                </ion-col>
+                <ion-col col-2>
+                    {{ubicacion.existencia}}
+                </ion-col>
+                <ion-col col-4>
+                    {{ubicacion.fechamod.substr(0,10)}}
+                </ion-col>
+                <ion-col col6>
+                    <ion-item>
+                        <ion-input placeholder="Cantidad" type="number" [(ngModel)]="cantidad"></ion-input>
+                    </ion-item>
+                </ion-col>
+                <ion-col col-6>
+                    <button ion-button (click)="agregar(ubicacion)"> Agregar</button>
+                </ion-col>
+            </ion-row>
+
+        </ion-grid>
+
+        <ion-grid style="margin-bottom: 10px;">
+            <ion-row>
+                <ion-col>
+                    <h2>Ubicaciones a agregar</h2>
+                </ion-col>
+            </ion-row>
+            <ion-row *ngFor="let ubicacion of articulo.ubicacionesEx">
+                <ion-col>
+                    {{ubicacion.descripcion}}
+                </ion-col>
+                <ion-col>
+                    {{ubicacion.cantidad}}
+                </ion-col>
+            </ion-row>
+            <ion-row>
+                <ion-col>
+                    <button class="button-full" ion-button (click)="asignar()"> Retirar</button>
+                </ion-col>
+            </ion-row>
+
+        </ion-grid>
+
+
+    </ion-card>
+
+</ion-content>
